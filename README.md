@@ -172,3 +172,8 @@ With the exception of the following, all code in this repository is released und
 [sqlite-home]: https://www.sqlite.org/
 [venv-docs]: https://docs.python.org/3/library/venv.html
 [vuejs-home]: https://vuejs.org/
+---
+
+## Grup İlteriş — Ekip Üyeleri
+- Muhammed Enes Yıldırım (`humanisde`) — API Hata Yönetimi (`main.py`)
+- 
