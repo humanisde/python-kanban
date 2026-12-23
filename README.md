@@ -175,4 +175,4 @@ With the exception of the following, all code in this repository is released und
 
 ## Grup İlteriş — Ekip Üyeleri
 - Muhammed Enes Yıldırım (`humanisde`) — API Hata Yönetimi (`main.py`)
-  
+- Emre Oğlakcı (hellshines) — Otomatik Testler (tests/)
