@@ -177,3 +177,4 @@ With the exception of the following, all code in this repository is released und
 - Muhammed Enes Yıldırım (`humanisde`) — API Hata Yönetimi (`main.py`)
 - Emre Oğlakcı (hellshines) — Otomatik Testler (tests/)
 - Abdurrahman Başer (abdurrahmanbaser) — Model Veri Doğrulama (cards.py)
+- Hacı Hasan Altun (ihasanaltun) — Arayüz Doğrulama (static/)
