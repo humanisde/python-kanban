@@ -30,6 +30,29 @@
       margin: 0;
       padding: 0.5em;
     }
+    #kanban-error {
+      position: relative;
+      z-index: 20;
+      margin: 0.5em 1em;
+      padding: 0.75em 2.5em 0.75em 1em;
+      background-color: #fdecea;
+      color: #8a1f17;
+      border: 1px solid #f5c2c0;
+      border-radius: 5px;
+      font-size: 0.95em;
+    }
+    #kanban-error .dismiss-error {
+      position: absolute;
+      right: 0.5em;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #8a1f17;
+      font-weight: bold;
+      font-size: 1.1em;
+      cursor: pointer;
+    }
     #kanban section h2 {
       text-align: center;
       margin: 1em 0.3em 0 0.3em;
@@ -73,8 +96,7 @@
       display: block;
       background-color: var(--default-card-color);
       border-radius: 5px;
-      padding 1em;
-      display: block;
+      padding: 1em;
       border: 1px solid black;
     }
 
@@ -110,6 +132,7 @@
     }
     #kanban-card-edit {
       position: fixed;
+      z-index: 10;
       top: 0;
       left: 0;
       width: 100%;
@@ -142,7 +165,7 @@
     #kanban-card-edit .color-label, #kanban-card-edit .archived-label {
       padding: 0.6em 0;
       display: inline-block;
-      verticle-align: bottom;
+      vertical-align: bottom;
       line-height: 2em;
     }
     #kanban-card-edit textarea {
@@ -205,10 +228,14 @@
       <h1>Kanban board</h1>
       <form v-on:submit.prevent="create_card" action="card" method="POST">
         <input title="create card" src="static/plus_icon.svg" type="image" value="Create card" />
-        <label>text: <input name="text" type="text" required="required" /></label>
+        <label>text: <input name="text" type="text" required="required" maxlength="120" /></label>
         <label>colour: <input ref="new_card_color" title="Select colour" name="color" type="color" /></label>
       </form>
     </header>
+    <div id="kanban-error" v-if="error_message" role="alert">
+      <span>{{ error_message }}</span>
+      <button type="button" class="dismiss-error" v-on:click="clear_error" aria-label="Dismiss error">&times;</button>
+    </div>
     <div id="kanban-cols">
       <section class="column"
         v-bind:id="'column' + index"
@@ -241,7 +268,7 @@
             <label class="color-label">Background color: <input title="Select colour" ref="card_edit_color" type="color" v-bind:value="edit_card.color"/></label>
             <label class="archived-label">Archived?: <input title="Archive card" ref="card_edit_archive" type="checkbox" v-bind:checked="edit_card.archived"/></label>
             <br />
-            <textarea v-on:keyup.ctrl.Enter="complete_card_edit(edit_card.id, $event)" ref="card_edit_text">{{edit_card.text}}</textarea>
+            <textarea maxlength="120" v-on:keyup.ctrl.Enter="complete_card_edit(edit_card.id, $event)" ref="card_edit_text">{{edit_card.text}}</textarea>
             <input class="save-card" type="submit" value="save" />
           </form>
           <button class="delete-card" v-on:click.once="delete_card(edit_card.id, $event)">delete card</button>
