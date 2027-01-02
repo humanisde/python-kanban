@@ -49,7 +49,7 @@ class Card(db.Model): # pylint: disable=too-few-public-methods
     text = db.Column(db.String(120))
     column = db.Column(db.String(120), default='To Do')
     color = db.Column(db.String(7), default=DEFAULT_COLOR)
-    modified = db.Column(db.DateTime, default=datetime.utcnow)
+    modified = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     archived = db.Column(db.Boolean, default=False)
     sort_order = db.Column(db.Integer, default=0)
 
@@ -102,7 +102,7 @@ def create_card(text, column='To Do', color=None, columns=None, **kwargs):
 def delete_card(card_id):
     """Delete a card by ID"""
     _validate_card_id(card_id)
-    card = Card.query.get(card_id)
+    card = db.session.get(Card, card_id)
     if card is None:
         raise LookupError(f'Card {card_id} not found.')
 
@@ -157,7 +157,7 @@ def update_card(card_id, json, columns):
     if not isinstance(json, dict) or not json:
         raise ValueError('Update payload must be a non-empty JSON object.')
 
-    card = Card.query.get(card_id)
+    card = db.session.get(Card, card_id)
     if card is None:
         raise LookupError(f'Card {card_id} not found.')
 
@@ -181,7 +181,7 @@ def update_card(card_id, json, columns):
     if updates:
         for field, value in updates.items():
             setattr(card, field, value)
-        card.modified = datetime.utcnow()
+        card.modified = datetime.now(timezone.utc)
         db.session.commit()
 
     return card
